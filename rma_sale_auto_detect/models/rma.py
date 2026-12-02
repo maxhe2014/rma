@@ -52,7 +52,6 @@ class Rma(models.Model):
         """automatically link RMAs to the most relevant sale order lines"""
         sol_model = self.env["sale.order.line"]
         _filter_sol = self._filter_sale_lines_by_delivery_move
-        _sort_sol = self._sort_sale_lines_by_order_date
         self.write(
             {"has_sale_auto_detect_issue": False, "sale_auto_detect_note": False}
         )
@@ -70,7 +69,8 @@ class Rma(models.Model):
                 )
 
             sale_lines = _filter_sol(sale_lines)
-            sale_lines = _sort_sol(sale_lines)
+            # Sorting is applied in _link_rma_to_sale_line using the operation
+            # of the current RMA, so a batch can mix several operations.
             rma._link_rma_to_sale_line(sale_lines)
         # Mark remaining unmatched RMAs
         not_linked_rmas = rma_to_link.filtered(lambda r: not r.move_id)
