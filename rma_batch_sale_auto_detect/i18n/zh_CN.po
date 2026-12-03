@@ -1,0 +1,61 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* rma_batch_sale_auto_detect
+
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: Chinese (Simplified)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: rma_batch_sale_auto_detect
+#: model_terms:ir.ui.view,arch_db:rma_batch_sale_auto_detect.rma_batch_form_view
+msgid "Eligibility Days"
+msgstr "可退天数"
+
+#. module: rma_batch_sale_auto_detect
+#: model_terms:ir.ui.view,arch_db:rma_batch_sale_auto_detect.rma_batch_form_view
+msgid "Ignore sale link"
+msgstr "忽略销售关联"
+
+#. module: rma_batch_sale_auto_detect
+#: model:ir.model.fields.selection,name:rma_batch_sale_auto_detect.selection__rma_batch__state__manual
+msgid "Manual Treatment"
+msgstr "人工处理"
+
+#. module: rma_batch_sale_auto_detect
+#: model_terms:ir.ui.view,arch_db:rma_batch_sale_auto_detect.rma_batch_form_view
+msgid "Mark as Ready"
+msgstr "标记为就绪"
+
+#. module: rma_batch_sale_auto_detect
+#: model_terms:ir.ui.view,arch_db:rma_batch_sale_auto_detect.rma_batch_form_view
+msgid "Outside the eligibility period"
+msgstr "超出可退期限"
+
+#. module: rma_batch_sale_auto_detect
+#: model:ir.model,name:rma_batch_sale_auto_detect.model_rma
+msgid "RMA"
+msgstr "RMA"
+
+#. module: rma_batch_sale_auto_detect
+#: model:ir.model,name:rma_batch_sale_auto_detect.model_rma_batch
+msgid "RMA Batch"
+msgstr "RMA 批次"
+
+#. module: rma_batch_sale_auto_detect
+#: model:ir.model.fields,help:rma_batch_sale_auto_detect.field_rma_batch__state
+msgid "Represents the preparation and validation progress of the RMA batch:\n- Draft: RMAs are being prepared\n- Manual Treatment: One or more RMAs require manual matching\n- Ready: All RMAs are completed and batch is ready to be confirmed\n- Confirmed: The batch is validated and all RMAs are confirmed\n- Cancelled: The batch is cancelled"
+msgstr "表示 RMA 批次的准备与验证进度：\n- 草稿：正在准备 RMA\n- 人工处理：一条或多条 RMA 需要人工匹配\n- 就绪：所有 RMA 已完成，批次可确认\n- 已确认：批次已验证，所有 RMA 均已确认\n- 已取消：批次已取消"
+
+#. module: rma_batch_sale_auto_detect
+#: model:ir.model.fields,field_description:rma_batch_sale_auto_detect.field_rma_batch__state
+msgid "Status"
+msgstr "状态"
+
