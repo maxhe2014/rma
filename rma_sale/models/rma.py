@@ -40,10 +40,10 @@ class Rma(models.Model):
         comodel_name="product.product",
         compute="_compute_allowed_product_ids",
     )
-    product_id = fields.Many2one(
-        domain="order_id and [('id', 'in', allowed_product_ids)] or "
-        "[('type', 'in', ['consu', 'product'])]"
-    )
+    # The product domain references order_id/allowed_product_ids and is set
+    # on the views instead of the model field: a model-level domain makes
+    # Odoo reject any view showing product_id without those fields (e.g.
+    # the RMA batch view), which breaks rma_batch installs.
     # Add index to this field, as we perform a search on it
     refund_id = fields.Many2one(index=True)
 

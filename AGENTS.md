@@ -1,7 +1,8 @@
 # AGENTS.md — 在本仓库工作前必读
 
 本文件面向在本仓库（`maxhe2014/rma`，OCA/rma 的 17.0 fork）里改代码的 AI / 协作者。功能
-层面的模块说明见 [MODULES.md](MODULES.md)，**改代码前先看它对应的那一节**。
+层面的模块说明见 [MODULES.md](MODULES.md)，业务流程见
+[docs/returns-process.md](docs/returns-process.md)，**改代码前先看它对应的那一节**。
 
 ---
 
@@ -22,6 +23,10 @@ stock_account
 sale_management
 └── product_warranty     ← 独立，不依赖 rma
 ```
+
+> 扫码相关扩展**不在本仓库**：`meta_scan_plus_rma`（把扫码收货桥接到 RMA 批次）和
+> `meta_scan_plus_rma_batch`（扫码建 RMA 批单）位于 `17.0/addons/meta_scan_plus/`。
+> 它们依赖本仓库的 `rma` / `rma_batch` / `rma_lot`，但代码、测试和版本号在扫码仓库维护。
 
 ---
 
@@ -49,28 +54,70 @@ sale_management
 
 ---
 
-## 3. 本机能力边界（重要，别白费力气）
+## 3. 本机与远端环境（重要）
 
-当前开发容器里：
+### 3.1 本地开发库
 
-- **没有 `python3`、没有 Odoo、没有 docker** → 跑不了 `odoo-bin`、跑不了 pytest、跑不了
-  `--test-tags`。
-- **`/home/node` 与 `/data/dsh/home` 只读** → 不能装包、不能写 `~/.ssh`、不能改
-  `~/.bashrc`。
-- 能用的只有 `node` + `npm` + `git`。
+- Odoo 17 源码：`17.0/src/odoo`
+- Python：`17.0/venv/bin/python`
+- 配置：`17.0/config/odoo.conf`
+- 测试库：`ot_17.0_111366`
+- 启动：
 
-因此在本机上的工作方式：
+  ```bash
+  cd 17.0
+  venv/bin/python src/odoo/odoo-bin -c config/odoo.conf
+  ```
 
-1. **静态验证**：读代码、检查 XML 语法（`node` 或人工）、检查 `__manifest__` 的 data 路
-   径是否都真实存在、检查新增字段是否在视图里声明。
-2. **不声称"测试通过"**：没跑就是没跑，结论里要写清"未在 Odoo 环境验证"。
-3. 需要真实运行时，交给外部环境（OCA runboat / 用户自己的测试库）。给出可复制的命令而不
-   是假装执行过。
+- 安装/升级/测试：
 
-验证命令示例（在**有 Odoo 的环境**里跑，不是本机）：
+  ```bash
+  venv/bin/python src/odoo/odoo-bin -c config/odoo.conf -d <db> \
+    -u <module> --stop-after-init
+  venv/bin/python src/odoo/odoo-bin shell -c config/odoo.conf -d <db> --no-http
+  ```
+
+- PostgreSQL 可用；`odoo-bin shell` 里做数据验证后**务必 `env.cr.rollback()`**。
+- 破坏性安装/升级先在克隆库验证，再动主库；主库重启前记录旧 PID，升级后重新拉起并确认
+  HTTP 200。
+
+### 3.2 远端演示/生产库
+
+- 主机：`10.1.3.148`
+- Docker Compose：`/home/docker/odoo17e-2`
+- 容器：`odoo17e-2-web-1` / `odoo17e-2-db-1`
+- 数据库：`V1.1`
+- 自定义 addons：`/home/docker/odooapp/17.0`（映射到容器 `/mnt/extra-addons`）
+- 同步前备份到 `/home/docker/backup/`
+- 升级命令：
+
+  ```bash
+  ssh root@10.1.3.148
+  cd /home/docker/odoo17e-2
+  docker-compose stop web
+  docker-compose run --rm --entrypoint odoo web \
+    -c /etc/odoo/odoo.conf --db_host db --db_port 5432 \
+    --db_user odoo --db_password odoo -d V1.1 \
+    -u <module> --stop-after-init
+  docker-compose start web
+  ```
+
+- 远端是生产/演示库：**先备份、先克隆验证**；测试数据优先用回滚事务，必须落库时用定向
+  SQL 清理。
+- 远端已有一个既有 `ir.rule` 递归问题：通过 ORM 删除 `rma` / `rma.batch` 可能报
+  `RecursionError`，清理测试数据要定向 SQL（先处理 `mail_*` / `ir_attachment`）。
+
+### 3.3 验证纪律
+
+- 没跑就是没跑，结论里要写清"未在 Odoo 环境验证"。
+- 能跑时优先跑：模块安装/升级、`odoo-bin shell` 场景、浏览器真实点击。
+- 交付前至少确认：安装日志 `EXIT=0`、服务 HTTP 200、目标页面可打开、关键按钮/扫码动作可用。
+
+验证命令示例：
 
 ```bash
-odoo-bin -d rma_test --addons-path=/path/to/odoo/addons,/path/to/this/repo \
+venv/bin/python src/odoo/odoo-bin -c config/odoo.conf -d rma_test \
+  --addons-path=src/odoo/addons,addons/rma \
   -i rma,rma_sale,rma_lot,rma_repair,rma_batch,product_warranty \
   --test-enable --stop-after-init
 ```
@@ -151,6 +198,22 @@ and warehouse_）+ 操作类型级 `rma.operation.prevent_delivery_grouping`。�
 门户路由在 `rma/controllers/main.py` 与 `rma_sale/controllers/`，用 `access_token` 鉴权
 。改门户视图时注意 `_rma_get_page_view_values` 里注入的变量。
 
+### 5.8 扫码扩展（meta_scan_plus_rma / meta_scan_plus_rma_batch）
+
+- `meta_scan_plus_rma`：在扫码收货单上按产品/序列号匹配批次内 RMA；多收拆行、少收留欠。
+- `meta_scan_plus_rma_batch`：OWL 全屏扫码页，按序列号反查原出库移动并写
+  `move_id` / `picking_id` / `order_id`；`rma_lot.lot_id` 存序列号或批次号。
+- 批次号（`tracking='lot'`）重复扫同一个 lot 要**累加数量**；序列号
+  （`tracking='serial'`）重复扫要**拦截**，一个序列号只能退一台。
+- 前端约定：
+  - 客户端动作根节点用 `useRef("root")`，不要用 `this.el`（它不是组件根节点）。
+  - 列表滚动直接设容器 `.o_rma_scan_lines.scrollTop`，不要用 `scrollIntoView`
+    （手机上会滚外层页面）。
+  - 操作结果用 `notification.add` 原生 toast，不要用内联提示条（会撑高页面、卡片上下跳）。
+  - 扫码输入要自动聚焦 + 队列 + `barcode` 服务兜底；`orm.create` 返回 `[id]`，取单值。
+- 业务顺序必须是**先匹配 → Confirm → 收货**；`rma.batch` 进入 `ready` / `confirmed` 后
+  RMA 行只读，收货后不能再补匹配。
+
 ---
 
 ## 6. 测试
@@ -163,6 +226,9 @@ and warehouse_）+ 操作类型级 `rma.operation.prevent_delivery_grouping`。�
 | `rma_sale`             | `test_rma_sale.py`、`test_rma_sale_allowed_qty.py`、`test_rma_sale_portal.py` |
 | `rma_sale_auto_detect` | `common.py`（基类）+ `test_rma_sale_auto_detect.py`                           |
 | 其余                   | 每模块一个 `test_<name>.py`                                                   |
+
+> 扫码扩展的代码与测试不在本仓库，见
+> `17.0/addons/meta_scan_plus/meta_scan_plus_rma_batch/`。
 
 约定：
 
@@ -214,6 +280,16 @@ git remote -v
    逻辑时别拿它去算入库移动。
 7. 仓库根 `README.md` 的模块表**已经过期**（缺 `rma_batch` 等新模块）——这是生成的产物，
    不要拿它当模块清单，以 `__manifest__.py` 和 [MODULES.md](MODULES.md) 为准。
+8. **`rma_sale` 的 `product_id` domain 必须放在视图里，不能放在模型字段上**：模型级 domain
+   引用 `order_id`，会让不含该字段的视图（如 `rma_batch` 表单）校验失败，报
+   `Field 'order_id' used in domain ... must be present in view`。
+9. **`stock.move._action_done` 的 RMA 收货校验按单条 RMA 处理**：不要把多条 RMA 关联到同一个
+   收货 move，否则 `update_received_state_on_reception` 会报 `Expected singleton`。
+10. **核心 `_prepare_move_split_vals` 只复制 `rma_id`，不复制 `rma_receiver_ids`**：分批收货
+    时欠单 move 会丢 RMA 关联，需要扩展模块补。
+11. **`rma_batch._compute_location_id` 会用批次库位覆盖 `picking_id` 推导的仓库**：A 仓发货、
+    B 仓退货时，把批次库位设为 B 仓 RMA 库位即可；不要用 A 仓出库单的 `Return` 按钮建 RMA，
+    否则收货会落在 A 仓。
 
 ---
 
@@ -224,4 +300,4 @@ git remote -v
   `_inherit` 反向扩展。
 - ❌ 提交 `.ssh/`、`_inbox/`、`__pycache__`、`*.pyc`、`*.log`。
 - ❌ 删改 `LICENSE` 与文件头的版权行。
-- ❌ 在没有 Odoo 运行时的环境里声称"已测试通过"。
+- ❌ 没有实际运行就声称"已测试通过"；本机/远端能跑时，结论要附命令与关键输出。
