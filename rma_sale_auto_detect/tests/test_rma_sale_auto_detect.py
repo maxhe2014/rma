@@ -338,3 +338,27 @@ class TestRmaSaleAutoDetect(TestRmaSaleAutoDetectBase):
         self.assertEqual(move.rma_returnable_uom_qty, 4)
         rma.action_confirm()
         self.assertEqual(rma.state, "confirmed")
+
+    def test_15(self):
+        """A received RMA can be linked to a sale order afterwards.
+
+        The eligibility period only applies to the automatic search: setting
+        the sale order manually must still link the original delivery, without
+        resetting the product or the received quantity.
+        """
+        sale_order = self._create_and_confirm_sale_order(
+            self.partner, [(self.product, 5)], 60
+        )
+        self._process_picking(sale_order.picking_ids, self.product, 5)
+        rma = self._create_rma(self.partner, self.product, 1, self.operation)
+        rma.action_confirm()
+        rma.write({"state": "received"})
+        product = rma.product_id
+        rma.write({"order_id": sale_order.id})
+        rma._onchange_order_id()
+        self.assertEqual(rma.product_id, product)
+        rma.action_link_rma_to_sale_line()
+        self.assertEqual(rma.move_id, sale_order.order_line.move_ids)
+        self.assertEqual(rma.sale_line_id, sale_order.order_line)
+        self.assertEqual(rma.product_uom_qty, 1)
+        self.assertFalse(rma.has_sale_auto_detect_issue)
