@@ -1,17 +1,15 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <data noupdate="1">
+    <!-- Merge the former generic "Repair" operation into the single
+         "repair and return to customer" operation: keep the original
+         record (so existing RMAs keep their operation_id) and rename it.
+         The technical settings are applied by post_init_hook / migration
+         because this record is noupdate. -->
     <record id="rma.rma_operation_return" model="rma.operation">
-        <field name="action_create_repair">automatic_on_confirm</field>
-    </record>
-
-    <!-- Repair the returned product, then send it back to the customer.
-         No refund is offered for this operation. -->
-    <record id="rma_operation_repair_return_customer" model="rma.operation">
-        <field name="name">维修后退回客户</field>
+        <field name="name">Repair and return to customer</field>
         <field name="action_create_receipt">automatic_on_confirm</field>
-        <field name="action_create_repair">manual_after_receipt</field>
+        <field name="action_create_repair">automatic_on_confirm</field>
         <field name="action_create_delivery">manual_after_receipt</field>
-        <field name="action_create_refund" eval="False" />
     </record>
 
     <!-- Repair the returned product, keep it in stock and refund the
