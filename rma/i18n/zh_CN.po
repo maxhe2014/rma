@@ -1190,7 +1190,7 @@ msgstr "可选的对话串（记录）ID，所有传入的消息都将附加到�
 #. module: rma
 #: model:ir.ui.menu,name:rma.rma_orders_menu
 msgid "Orders"
-msgstr "订单"
+msgstr "RAM单"
 
 #. module: rma
 #: model:ir.model.fields,field_description:rma.field_rma__picking_id

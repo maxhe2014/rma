@@ -429,6 +429,7 @@ class Rma(models.Model):
 
     @api.depends(
         "state",
+        "operation_id.action_create_refund",
     )
     def _compute_can_be_refunded(self):
         """Compute 'can_be_refunded'. This field controls the visibility
