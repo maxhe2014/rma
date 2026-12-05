@@ -86,8 +86,18 @@ class Rma(models.Model):
 
     @api.depends("partner_id")
     def _compute_order_id(self):
-        """Empty sales order when changing partner."""
-        self.order_id = False
+        """Empty sales order when the customer actually changes.
+
+        The partner may be recomputed with the same value (e.g. when save or
+        confirm writes it back), so only drop the order when it does not belong
+        to the current customer anymore.
+        """
+        for rec in self:
+            if rec.order_id and (
+                rec.order_id.partner_id.commercial_partner_id
+                != rec.partner_id.commercial_partner_id
+            ):
+                rec.order_id = False
 
     @api.onchange("order_id")
     def _onchange_order_id(self):
