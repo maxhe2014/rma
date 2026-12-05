@@ -14,10 +14,17 @@ class StockMove(models.Model):
         help="Quantity of this delivery move still eligible to be returned through RMA",
     )
 
-    @api.depends("rma_ids", "product_uom_qty", "picking_type_id.code")
+    @api.depends(
+        "rma_ids.state",
+        "rma_ids.product_uom_qty",
+        "quantity",
+        "product_uom_qty",
+        "state",
+        "picking_type_id.code",
+    )
     def _compute_rma_returnable_uom_qty(self):
         for move in self:
-            if move.picking_type_id.code != "outgoing":
+            if move.picking_type_id.code != "outgoing" or move.state != "done":
                 move.rma_returnable_uom_qty = 0
                 continue
 
@@ -26,4 +33,7 @@ class StockMove(models.Model):
                 for rma in move.rma_ids
                 if rma.state != "cancelled"
             )
-            move.rma_returnable_uom_qty = move.product_uom_qty - already_in_rma
+            # Base the returnable quantity on what was actually delivered, not
+            # on the demand: the demand can be edited after the delivery is
+            # done or be lower than the delivered quantity (over-delivery).
+            move.rma_returnable_uom_qty = move.quantity - already_in_rma

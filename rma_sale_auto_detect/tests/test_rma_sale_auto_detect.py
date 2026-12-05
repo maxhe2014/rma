@@ -318,3 +318,23 @@ class TestRmaSaleAutoDetect(TestRmaSaleAutoDetectBase):
             rma.sale_line_id,
             sale_order2.order_line.filtered(lambda sol: sol.product_id == self.product),
         )
+
+    def test_14(self):
+        """The returnable quantity must be based on the delivered quantity.
+
+        The demand can be edited (even set to zero) after the delivery is
+        validated; this must not block the RMA confirmation.
+        """
+        sale_order = self._create_and_confirm_sale_order(
+            self.partner, [(self.product, 5)], 30
+        )
+        self._process_picking(sale_order.picking_ids, self.product, 5)
+        move = sale_order.order_line.move_ids
+        move.product_uom_qty = 0
+        self.assertEqual(move.quantity, 5)
+        rma = self._create_rma(self.partner, self.product, 1, self.operation)
+        rma.action_link_rma_to_sale_line()
+        self.assertEqual(rma.move_id, move)
+        self.assertEqual(move.rma_returnable_uom_qty, 4)
+        rma.action_confirm()
+        self.assertEqual(rma.state, "confirmed")
