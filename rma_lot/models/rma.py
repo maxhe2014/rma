@@ -37,4 +37,9 @@ class Rma(models.Model):
 
     @api.depends("product_id")
     def _compute_lot_id(self):
-        self.update({"lot_id": False})
+        for rec in self:
+            # Only drop the lot when it does not belong to the (new) product.
+            # Recomputing the product with the same value (e.g. when a delivery
+            # move is linked afterwards) must keep the selected lot.
+            if rec.lot_id and rec.lot_id.product_id != rec.product_id:
+                rec.lot_id = False
