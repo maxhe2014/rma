@@ -48,13 +48,17 @@ class RMA(models.Model):
             )
         return res
 
-    @api.depends("repair_id.state")
+    @api.depends("repair_id.state", "operation_id.allow_refund_after_repair")
     def _compute_can_be_refunded(self):
         res = super()._compute_can_be_refunded()
         for r in self:
-            r.can_be_refunded = r.can_be_refunded and (
-                not r.repair_id or r.repair_id.state == "cancel"
-            )
+            if r.operation_id.allow_refund_after_repair:
+                # Operation "repair, keep in stock and refund": the refund is
+                # only allowed once the linked repair order is done.
+                repair_ok = bool(r.repair_id) and r.repair_id.state == "done"
+            else:
+                repair_ok = not r.repair_id or r.repair_id.state == "cancel"
+            r.can_be_refunded = r.can_be_refunded and repair_ok
         return res
 
     def _get_repair_order_default_vals(self):

@@ -3,4 +3,25 @@
     <record id="rma.rma_operation_return" model="rma.operation">
         <field name="action_create_repair">automatic_on_confirm</field>
     </record>
+
+    <!-- Repair the returned product, then send it back to the customer.
+         No refund is offered for this operation. -->
+    <record id="rma_operation_repair_return_customer" model="rma.operation">
+        <field name="name">维修后退回客户</field>
+        <field name="action_create_receipt">automatic_on_confirm</field>
+        <field name="action_create_repair">manual_after_receipt</field>
+        <field name="action_create_delivery">manual_after_receipt</field>
+        <field name="action_create_refund" eval="False" />
+    </record>
+
+    <!-- Repair the returned product, keep it in stock and refund the
+         customer instead of sending the product back. -->
+    <record id="rma_operation_repair_refund" model="rma.operation">
+        <field name="name">维修后退回仓库并退款</field>
+        <field name="action_create_receipt">automatic_on_confirm</field>
+        <field name="action_create_repair">manual_after_receipt</field>
+        <field name="action_create_delivery" eval="False" />
+        <field name="action_create_refund">manual_after_receipt</field>
+        <field name="allow_refund_after_repair" eval="True" />
+    </record>
 </data>

@@ -92,3 +92,18 @@ msgstr "维修操作"
 msgid "Repair Order"
 msgstr "维修单"
 
+#. module: rma_repair
+#: model:ir.model.fields,field_description:rma_repair.field_rma_operation__allow_refund_after_repair
+msgid "Allow Refund After Repair"
+msgstr "维修完成后允许退款"
+
+#. module: rma_repair
+#: model:ir.model.fields,help:rma_repair.field_rma_operation__allow_refund_after_repair
+msgid ""
+"If checked, the RMA can be refunded once its linked repair order is done. "
+"Use it for operations where the repaired product is kept in stock and the "
+"customer is refunded instead of getting the product back."
+msgstr ""
+"勾选后，关联维修单完成后允许退款。用于“维修后保留在库存并向客户退款”的操作类型，"
+"此时不应再配置退回客户。"
+
