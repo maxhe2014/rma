@@ -213,6 +213,14 @@ class Rma(models.Model):
                 # duplicate for each additional move
                 self.copy(values)
 
+    @api.onchange("order_id")
+    def _onchange_order_id(self):
+        # Once the RMA is confirmed, the product and the picking are already
+        # known: linking a sale order afterwards must not reset them.
+        if self.state == "draft":
+            return super()._onchange_order_id()
+        return None
+
     def action_draft(self):
         res = super().action_draft()
         self.filtered(lambda r: r.state == "draft").write(

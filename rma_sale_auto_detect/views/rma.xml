@@ -33,11 +33,16 @@
                     string="Link to sale line"
                     type="object"
                     class="btn-secondary"
-                    invisible="state != 'draft' or move_id"
+                    invisible="move_id or state in ('cancelled', 'finished')"
                 />
             </xpath>
             <xpath expr="//field[@name='order_id']" position="before">
                 <field name="return_eligibility_days" />
+            </xpath>
+            <xpath expr="//field[@name='order_id']" position="attributes">
+                <attribute
+                    name="readonly"
+                >move_id or state == 'cancelled'</attribute>
             </xpath>
         </field>
     </record>
