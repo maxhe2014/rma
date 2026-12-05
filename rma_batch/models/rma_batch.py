@@ -172,4 +172,3 @@ class RmaBatch(models.Model):
             raise ValidationError(
                 _("You cannot delete RMAs that are not in draft state")
             )
-        return super().unlink()

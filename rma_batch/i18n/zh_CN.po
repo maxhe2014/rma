@@ -55,7 +55,7 @@ msgstr "附件计数"
 #: model:ir.actions.act_window,name:rma_batch.rma_batch_act_window
 #: model:ir.ui.menu,name:rma_batch.rma_batch_menu
 msgid "Batches"
-msgstr "批"
+msgstr "RMA批次"
 
 #. module: rma_batch
 #: model_terms:ir.ui.view,arch_db:rma_batch.rma_batch_form_view

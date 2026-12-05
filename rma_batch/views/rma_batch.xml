@@ -165,10 +165,68 @@
         </field>
     </record>
 
+    <record id="rma_batch_kanban_view" model="ir.ui.view">
+        <field name="model">rma.batch</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile" sample="1">
+                <field name="name" />
+                <field name="partner_id" />
+                <field name="operation_id" />
+                <field name="state" />
+                <field name="date" />
+                <field name="user_id" />
+                <field name="count_rma" />
+                <field name="company_id" groups="base.group_multi_company" />
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_card oe_kanban_global_click">
+                            <div class="o_kanban_record_top mb8">
+                                <div class="o_kanban_record_headings">
+                                    <strong class="o_kanban_record_title">
+                                        <span><t t-esc="record.name.value" /></span>
+                                    </strong>
+                                </div>
+                                <field
+                                    name="state"
+                                    widget="label_selection"
+                                    options="{'classes': {'draft': 'default', 'ready': 'info', 'confirmed': 'success', 'cancelled': 'danger'}}"
+                                />
+                            </div>
+                            <div class="o_kanban_record_body text-muted">
+                                <div><field name="partner_id" /></div>
+                                <div><field name="operation_id" /></div>
+                            </div>
+                            <div class="o_kanban_record_bottom mt-2">
+                                <div class="oe_kanban_bottom_left">
+                                    <i class="fa fa-calendar me-1" title="Date" />
+                                    <field name="date" />
+                                </div>
+                                <div class="oe_kanban_bottom_right">
+                                    <span class="badge rounded-pill text-bg-light">
+                                        <i class="fa fa-reply me-1" title="RMA" /><field
+                                            name="count_rma"
+                                        />
+                                        RMA
+                                    </span>
+                                    <field
+                                        name="user_id"
+                                        widget="many2one_avatar_user"
+                                        invisible="not user_id"
+                                    />
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
     <record id="rma_batch_act_window" model="ir.actions.act_window">
         <field name="name">Batches</field>
         <field name="res_model">rma.batch</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">tree,kanban,form</field>
+        <field name="mobile_view_mode">kanban</field>
         <field name="domain">[]</field>
         <field name="context">{}</field>
     </record>
