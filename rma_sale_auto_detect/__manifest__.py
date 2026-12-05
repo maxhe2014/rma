@@ -5,7 +5,7 @@
     "name": "Rma Sale Auto Detect",
     "summary": """Automatically link RMA products to related sales orders within an
     eligibility period""",
-    "version": "17.0.1.1.0",
+    "version": "17.0.1.1.1",
     "license": "AGPL-3",
     "author": "ACSONE SA/NV,Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/rma",

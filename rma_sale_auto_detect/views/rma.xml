@@ -42,7 +42,7 @@
             <xpath expr="//field[@name='order_id']" position="attributes">
                 <attribute
                     name="readonly"
-                >move_id or state == 'cancelled'</attribute>
+                >(state != 'draft' and move_id) or state == 'cancelled'</attribute>
             </xpath>
         </field>
     </record>
