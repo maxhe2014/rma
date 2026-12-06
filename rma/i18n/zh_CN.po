@@ -51,7 +51,7 @@ msgstr "<div style=\"margin: 0px; padding: 0px;\">\n                <p style=\"m
 #. module: rma
 #: model_terms:ir.ui.view,arch_db:rma.portal_rma_page
 msgid "<i class=\"fa fa-download\" role=\"img\" aria-label=\"Download\" title=\"Download\"/>"
-msgstr "<i class=\"fa fa-download\" role=\"img\" aria-label=\"Download\" title=\"Download\"/>"
+msgstr "<i class=\"fa fa-download\" role=\"img\" aria-label=\"下载\" title=\"下载\"/>"
 
 #. module: rma
 #: model_terms:ir.ui.view,arch_db:rma.portal_rma_page
@@ -66,12 +66,12 @@ msgstr "<i class=\"fa fa-fw fa-clock-o\"/>\n                                <b>�
 #. module: rma
 #: model_terms:ir.ui.view,arch_db:rma.portal_rma_page
 msgid "<i class=\"fa fa-pencil-square-o mr-1\" role=\"img\" aria-label=\"Download\" title=\"Download\"/>"
-msgstr "<i class=\"fa fa-pencil-square-o mr-1\" role=\"img\" aria-label=\"Download\" title=\"Download\"/>"
+msgstr "<i class=\"fa fa-pencil-square-o mr-1\" role=\"img\" aria-label=\"下载\" title=\"下载\"/>"
 
 #. module: rma
 #: model_terms:ir.ui.view,arch_db:rma.portal_rma_page
 msgid "<i class=\"fa fa-truck mr-1\" role=\"img\" aria-label=\"Download\" title=\"Download\"/>"
-msgstr "<i class=\"fa fa-truck mr-1\" role=\"img\" aria-label=\"Download\" title=\"Download\"/>"
+msgstr "<i class=\"fa fa-truck mr-1\" role=\"img\" aria-label=\"下载\" title=\"下载\"/>"
 
 #. module: rma
 #: model_terms:ir.ui.view,arch_db:rma.portal_rma_page
@@ -131,32 +131,32 @@ msgstr "<span>已处理</span>"
 #. module: rma
 #: model_terms:ir.ui.view,arch_db:rma.portal_rma_page
 msgid "<strong class=\"d-block mb-1\">Delivery</strong>"
-msgstr "<strong class=\"d-block mb-1\">Delivery</strong>"
+msgstr "<strong class=\"d-block mb-1\">发货</strong>"
 
 #. module: rma
 #: model_terms:ir.ui.view,arch_db:rma.portal_rma_page
 msgid "<strong class=\"d-block mb-1\">Reception</strong>"
-msgstr "<strong class=\"d-block mb-1\">Reception</strong>"
+msgstr "<strong class=\"d-block mb-1\">收货</strong>"
 
 #. module: rma
 #: model_terms:ir.ui.view,arch_db:rma.portal_rma_page
 msgid "<strong class=\"d-block mb-1\">Refund</strong>"
-msgstr "<strong class=\"d-block mb-1\">Refund</strong>"
+msgstr "<strong class=\"d-block mb-1\">退款</strong>"
 
 #. module: rma
 #: model_terms:ir.ui.view,arch_db:rma.portal_rma_page
 msgid "<strong>Customer:</strong>"
-msgstr "<strong>Customer:</strong>"
+msgstr "<strong>客户：</strong>"
 
 #. module: rma
 #: model_terms:ir.ui.view,arch_db:rma.report_rma_document
 msgid "<strong>Date:</strong>"
-msgstr "<strong>Date:</strong>"
+msgstr "<strong>日期：</strong>"
 
 #. module: rma
 #: model_terms:ir.ui.view,arch_db:rma.report_rma_document
 msgid "<strong>Deadline:</strong>"
-msgstr "<strong>Deadline:</strong>"
+msgstr "<strong>截止日期：</strong>"
 
 #. module: rma
 #: model_terms:ir.ui.view,arch_db:rma.portal_rma_page
@@ -186,12 +186,12 @@ msgstr "<strong>来源</strong>"
 #. module: rma
 #: model_terms:ir.ui.view,arch_db:rma.portal_rma_page
 msgid "<strong>Product</strong>"
-msgstr "<strong>Product</strong>"
+msgstr "<strong>产品</strong>"
 
 #. module: rma
 #: model_terms:ir.ui.view,arch_db:rma.portal_rma_page
 msgid "<strong>Quantity</strong>"
-msgstr "<strong>Quantity</strong>"
+msgstr "<strong>数量</strong>"
 
 #. module: rma
 #: model_terms:ir.ui.view,arch_db:rma.portal_rma_page
@@ -207,17 +207,17 @@ msgstr "<strong>RMA 备注：</strong>"
 #: model_terms:ir.ui.view,arch_db:rma.portal_rma_page
 #: model_terms:ir.ui.view,arch_db:rma.report_rma_document
 msgid "<strong>Responsible:</strong>"
-msgstr "<strong>Responsible:</strong>"
+msgstr "<strong>负责人：</strong>"
 
 #. module: rma
 #: model_terms:ir.ui.view,arch_db:rma.report_rma_document
 msgid "<strong>Shipping Address:</strong>"
-msgstr "<strong>Shipping Address:</strong>"
+msgstr "<strong>交货地址：</strong>"
 
 #. module: rma
 #: model_terms:ir.ui.view,arch_db:rma.portal_rma_page
 msgid "<strong>Shipping address:</strong>"
-msgstr "<strong>Shipping address:</strong>"
+msgstr "<strong>交货地址：</strong>"
 
 #. module: rma
 #: model_terms:ir.ui.view,arch_db:rma.report_rma_document
@@ -661,7 +661,7 @@ msgstr "已交付数量"
 #. module: rma
 #: model_terms:ir.ui.view,arch_db:rma.rma_view_form
 msgid "Delivery"
-msgstr "交货"
+msgstr "发货"
 
 #. module: rma
 #: model:ir.model.fields,field_description:rma.field_rma_operation__action_create_delivery
@@ -784,7 +784,7 @@ msgstr "客户通过门户提交 RMA 时发送给客户的邮件。"
 #. module: rma
 #: model_terms:ir.ui.view,arch_db:rma.res_config_settings_view_form
 msgid "Emails"
-msgstr "EMail"
+msgstr "电子邮件"
 
 #. module: rma
 #: model:ir.model.fields,help:rma.field_rma_operation__auto_confirm_reception
@@ -1173,14 +1173,14 @@ msgstr "发送错误的消息的数量"
 #. module: rma
 #: model:ir.model.fields,field_description:rma.field_stock_return_picking_line__rma_operation_id
 msgid "Operation"
-msgstr "作业"
+msgstr "操作类型"
 
 #. module: rma
 #: model:ir.actions.act_window,name:rma.rma_operation_act_window
 #: model:ir.ui.menu,name:rma.rma_operation_menu
 #: model_terms:ir.ui.view,arch_db:rma.res_config_settings_view_form
 msgid "Operations"
-msgstr "操作"
+msgstr "操作类型"
 
 #. module: rma
 #: model:ir.model.fields,help:rma.field_rma_team__alias_force_thread_id
@@ -1205,7 +1205,7 @@ msgstr "原发货单"
 #. module: rma
 #: model:ir.model.fields,field_description:rma.field_rma__move_id
 msgid "Origin move"
-msgstr "原始移动"
+msgstr "原始库存移动"
 
 #. module: rma
 #: model_terms:ir.ui.view,arch_db:rma.rma_view_form
@@ -1607,7 +1607,7 @@ msgstr "原因名称"
 #: model_terms:ir.ui.view,arch_db:rma.rma_view_form
 #, python-format
 msgid "Receipt"
-msgstr "收据"
+msgstr "收货单"
 
 #. module: rma
 #: model:ir.model.fields.selection,name:rma.selection__rma__state__received
@@ -1744,12 +1744,12 @@ msgstr "退回位置"
 #. module: rma
 #: model:ir.model,name:rma.model_stock_return_picking
 msgid "Return Picking"
-msgstr "退回领料"
+msgstr "退货调拨"
 
 #. module: rma
 #: model:ir.model,name:rma.model_stock_return_picking_line
 msgid "Return Picking Line"
-msgstr "退回明细行"
+msgstr "退货调拨明细"
 
 #. module: rma
 #: model:ir.model.fields,field_description:rma.field_rma__return_product_id
@@ -1781,14 +1781,14 @@ msgstr "退货：<a href=\"#\" data-oe-model=\"stock.picking\" data-oe-id=\"%(id
 #. module: rma
 #: model:ir.model.fields.selection,name:rma.selection__rma__state__returned
 msgid "Returned"
-msgstr "已归还"
+msgstr "已退回"
 
 #. module: rma
 #. odoo-python
 #: code:addons/rma/wizard/stock_picking_return.py:0
 #, python-format
 msgid "Returned Picking"
-msgstr "退回的拣货"
+msgstr "退货调拨单"
 
 #. module: rma
 #: model:ir.model.fields,field_description:rma.field_rma_tag__rma_ids
@@ -2108,7 +2108,7 @@ msgstr "类型"
 #. module: rma
 #: model:ir.model.fields,field_description:rma.field_stock_return_picking__picking_type_code
 msgid "Type of Operation"
-msgstr "作业类型"
+msgstr "操作类型"
 
 #. module: rma
 #: model:ir.model.fields,help:rma.field_rma__activity_exception_decoration

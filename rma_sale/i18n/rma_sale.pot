@@ -6,6 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 17.0\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 02:55+0000\n"
+"PO-Revision-Date: 2026-12-06 02:55+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -282,7 +284,6 @@ msgid "Origin move"
 msgstr ""
 
 #. module: rma_sale
-#: model:ir.model.fields,field_description:rma_sale.field_rma__product_id
 #: model:ir.model.fields,field_description:rma_sale.field_sale_order_line_rma_wizard__product_id
 #: model_terms:ir.ui.view,arch_db:rma_sale.sale_rma_request_form
 msgid "Product"
