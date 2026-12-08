@@ -202,6 +202,20 @@ class TestRmaCase(TestRma):
             self.warehouse.out_type_id, out_pickings.mapped("picking_type_id")
         )
 
+    def test_rma_smart_button_on_receipt_picking(self):
+        """The RMA smart button must work on RMA/IN receipts.
+
+        Receipt moves are linked through ``rma_receiver_ids`` (not
+        ``rma_ids``), so they used to report 0 RMAs and hide the button.
+        """
+        rma = self._create_rma(self.partner, self.product, 1, self.rma_loc)
+        rma.action_confirm()
+        picking = rma.reception_move_id.picking_id
+        self.assertEqual(picking.rma_count, 1)
+        action = picking.action_view_rma()
+        self.assertEqual(action["res_id"], rma.id)
+        self.assertEqual(action["view_mode"], "form")
+
     def test_computed(self):
         # If partner changes, the invoice address is set
         rma = self.env["rma"].new()
