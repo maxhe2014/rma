@@ -11,4 +11,25 @@
             </xpath>
         </field>
     </record>
+
+    <record id="rma_kanban_view" model="ir.ui.view">
+        <field name="model">rma</field>
+        <field name="inherit_id" ref="rma.rma_view_kanban" />
+        <field name="arch" type="xml">
+            <xpath expr="//kanban/templates" position="before">
+                <field name="batch_id" />
+            </xpath>
+            <xpath expr="//div[@name='rma_kanban_origin']" position="attributes">
+                <attribute
+                    name="t-if"
+                >record.origin.value and record.origin.value != record.batch_id.value</attribute>
+            </xpath>
+            <xpath expr="//div[@name='rma_kanban_product']" position="after">
+                <div name="rma_kanban_batch" t-if="record.batch_id.value">
+                    <i class="fa fa-cubes me-1" title="RMA Batch" />
+                    <span class="text-break"><field name="batch_id" /></span>
+                </div>
+            </xpath>
+        </field>
+    </record>
 </odoo>
