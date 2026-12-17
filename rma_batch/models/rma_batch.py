@@ -154,7 +154,8 @@ class RmaBatch(models.Model):
             "name": _("RMA"),
             "type": "ir.actions.act_window",
             "res_model": "rma",
-            "view_mode": "tree,form",
+            "view_mode": "tree,kanban,form",
+            "mobile_view_mode": "kanban",
             "domain": [("batch_id", "=", self.id)],
             "context": {"default_batch_id": self.id},
         }

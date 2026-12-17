@@ -29,9 +29,9 @@ class RMARepairOrderTest(BaseCommon):
         )
         repair_form = Form(
             cls.env["repair.order"].with_context(
-                default_product_id=cls.rma.product_id.id,
-                default_rma_ids=[cls.rma.id],
-                default_location_id=cls.rma.location_id.id,
+                default_rma_repair_product_id=cls.rma.product_id.id,
+                default_rma_repair_rma_ids=[cls.rma.id],
+                default_rma_repair_location_id=cls.rma.location_id.id,
             )
         )
         cls.repair_order = repair_form.save()
@@ -53,24 +53,57 @@ class RMARepairOrderTest(BaseCommon):
         action_result = self.rma.action_create_repair_order()
         ctx = action_result.get("context", {})
         expected = {
-            "default_rma_ids": [self.rma.id],
-            "default_product_id": self.rma.product_id.id,
-            "default_location_id": self.rma.location_id.id,
-            "default_partner_id": self.rma.partner_id.id,
-            "default_product_qty": self.rma.product_uom_qty,
-            "default_product_uom": self.rma.product_uom.id,
-            "default_address_id": self.rma.partner_shipping_id.id,
-            "default_partner_invoice_id": self.rma.partner_invoice_id.id,
-            "default_picking_id": self.rma.reception_move_id.picking_id.id,
+            "default_rma_repair_rma_ids": [self.rma.id],
+            "default_rma_repair_product_id": self.rma.product_id.id,
+            "default_rma_repair_location_id": self.rma.location_id.id,
+            "default_rma_repair_partner_id": self.rma.partner_id.id,
+            "default_rma_repair_product_qty": self.rma.product_uom_qty,
+            "default_rma_repair_product_uom": self.rma.product_uom.id,
+            "default_rma_repair_address_id": self.rma.partner_shipping_id.id,
+            "default_rma_repair_partner_invoice_id": self.rma.partner_invoice_id.id,
+            "default_rma_repair_picking_id": self.rma.reception_move_id.picking_id.id,
         }
         for key, expected_value in expected.items():
             self.assertIn(key, ctx, f"Missing context key: {key}")
             self.assertEqual(ctx[key], expected_value, f"Wrong value for {key}")
 
+        # The action context must not carry plain ``default_<field>`` keys:
+        # they would be applied to the stock moves created when the repair is
+        # processed (``stock.move.product_qty``/``rma_ids`` share those names).
+        leaked = {
+            key for key in ctx if not key.startswith("default_rma_repair_")
+        }
+        self.assertFalse(leaked, f"Action context leaks generic keys: {leaked}")
+
         self.assertEqual(self.rma.repair_id, self.repair_order)
         self.assertEqual(self.rma.repair_id.product_id, self.repair_order.product_id)
         self.assertEqual(self.rma.repair_id.product_qty, self.repair_order.product_qty)
         self.assertEqual(self.rma.repair_id.location_id, self.repair_order.location_id)
+
+    def test_repair_order_created_from_rma_context_can_be_done(self):
+        """A repair opened from an RMA must be completable.
+
+        The action context used to keep ``default_product_qty``, which the ORM
+        also applied to the ``stock.move`` records created by the repair:
+        Odoo 17 refuses any write on ``stock.move.product_qty`` and the user
+        got "set the product_qty field instead of product_uom_qty".
+        """
+        action_result = self.rma.action_create_repair_order()
+        repair_order = (
+            self.env["repair.order"]
+            .with_context(**action_result["context"])
+            .create({})
+        )
+        self.assertEqual(repair_order.product_qty, self.rma.product_uom_qty)
+        self.assertEqual(repair_order.rma_ids.ids, self.rma.ids)
+        repair_order.action_repair_start()
+        repair_order.action_repair_end()
+        self.assertEqual(repair_order.state, "done")
+        self.assertEqual(repair_order.move_id.product_qty, self.rma.product_uom_qty)
+        # The repair move must not be linked back to the RMA (that would
+        # overwrite ``rma.move_id`` with a move created by the repair).
+        self.assertFalse(repair_order.move_id.rma_ids)
+        self.assertNotEqual(self.rma.move_id, repair_order.move_id)
 
     def test_rma_repair_order_done(self):
         self.rma.action_confirm()
