@@ -38,4 +38,24 @@
         </field>
     </record>
 
+    <record model="ir.ui.view" id="rma_kanban_view">
+        <field name="model">rma</field>
+        <field name="inherit_id" ref="rma.rma_view_kanban" />
+        <field name="arch" type="xml">
+            <xpath expr="//kanban/templates" position="before">
+                <field name="lot_id" groups="stock.group_production_lot" />
+            </xpath>
+            <xpath expr="//div[@name='rma_kanban_product']" position="after">
+                <div
+                    name="rma_kanban_lot"
+                    t-if="record.lot_id.value"
+                    groups="stock.group_production_lot"
+                >
+                    <i class="fa fa-barcode me-1" title="Lot/Serial Number" />
+                    <span class="text-break"><field name="lot_id" /></span>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
 </odoo>
