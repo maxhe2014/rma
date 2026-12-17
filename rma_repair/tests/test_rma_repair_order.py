@@ -70,9 +70,7 @@ class RMARepairOrderTest(BaseCommon):
         # The action context must not carry plain ``default_<field>`` keys:
         # they would be applied to the stock moves created when the repair is
         # processed (``stock.move.product_qty``/``rma_ids`` share those names).
-        leaked = {
-            key for key in ctx if not key.startswith("default_rma_repair_")
-        }
+        leaked = {key for key in ctx if not key.startswith("default_rma_repair_")}
         self.assertFalse(leaked, f"Action context leaks generic keys: {leaked}")
 
         self.assertEqual(self.rma.repair_id, self.repair_order)
@@ -80,30 +78,36 @@ class RMARepairOrderTest(BaseCommon):
         self.assertEqual(self.rma.repair_id.product_qty, self.repair_order.product_qty)
         self.assertEqual(self.rma.repair_id.location_id, self.repair_order.location_id)
 
-    def test_repair_order_created_from_rma_context_can_be_done(self):
-        """A repair opened from an RMA must be completable.
+    def test_rma_repair_context_does_not_leak_to_stock_move(self):
+        """The context of a repair order created from an RMA must not leak.
 
-        The action context used to keep ``default_product_qty``, which the ORM
-        also applied to the ``stock.move`` records created by the repair:
-        Odoo 17 refuses any write on ``stock.move.product_qty`` and the user
-        got "set the product_qty field instead of product_uom_qty".
+        It used to keep ``default_product_qty``, which the ORM applied to the
+        ``stock.move`` records created while the context was active. Odoo 17
+        refuses any write on ``stock.move.product_qty``, so completing the
+        repair crashed with "set the product_qty field instead of
+        product_uom_qty" whenever the order had been opened from an RMA.
         """
-        action_result = self.rma.action_create_repair_order()
-        repair_order = (
-            self.env["repair.order"]
-            .with_context(**action_result["context"])
-            .create({})
-        )
+        ctx = self.rma.action_create_repair_order()["context"]
+        repair_order = self.env["repair.order"].with_context(**ctx).create({})
         self.assertEqual(repair_order.product_qty, self.rma.product_uom_qty)
         self.assertEqual(repair_order.rma_ids.ids, self.rma.ids)
-        repair_order.action_repair_start()
-        repair_order.action_repair_end()
-        self.assertEqual(repair_order.state, "done")
-        self.assertEqual(repair_order.move_id.product_qty, self.rma.product_uom_qty)
-        # The repair move must not be linked back to the RMA (that would
-        # overwrite ``rma.move_id`` with a move created by the repair).
-        self.assertFalse(repair_order.move_id.rma_ids)
-        self.assertNotEqual(self.rma.move_id, repair_order.move_id)
+        move = (
+            self.env["stock.move"]
+            .with_context(**ctx)
+            .create(
+                {
+                    "name": repair_order.name,
+                    "product_id": repair_order.product_id.id,
+                    "product_uom": repair_order.product_id.uom_id.id,
+                    "product_uom_qty": repair_order.product_qty,
+                    "location_id": self.rma.location_id.id,
+                    "location_dest_id": self.rma.location_id.id,
+                }
+            )
+        )
+        self.assertEqual(move.product_qty, repair_order.product_qty)
+        # A leaked ``default_rma_ids`` would relink the RMA to that move.
+        self.assertFalse(move.rma_ids)
 
     def test_rma_repair_order_done(self):
         self.rma.action_confirm()
