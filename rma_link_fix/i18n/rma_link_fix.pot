@@ -1,0 +1,298 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* rma_link_fix
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-18 07:03+0000\n"
+"PO-Revision-Date: 2026-12-18 07:03+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: rma_link_fix
+#: model_terms:ir.ui.view,arch_db:rma_link_fix.rma_link_fix_view_form
+msgid "Apply"
+msgstr ""
+
+#. module: rma_link_fix
+#: model:ir.model.fields,field_description:rma_link_fix.field_rma_link_fix__returnable_qty
+msgid "Available Returnable Quantity"
+msgstr ""
+
+#. module: rma_link_fix
+#: model_terms:ir.ui.view,arch_db:rma_link_fix.rma_link_fix_view_form
+msgid "Cancel"
+msgstr ""
+
+#. module: rma_link_fix
+#: model:ir.model.fields,field_description:rma_link_fix.field_rma_link_fix__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: rma_link_fix
+#: model:ir.model.fields,field_description:rma_link_fix.field_rma_link_fix__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: rma_link_fix
+#: model_terms:ir.ui.view,arch_db:rma_link_fix.rma_link_fix_view_form
+msgid "Current Links"
+msgstr ""
+
+#. module: rma_link_fix
+#: model:ir.model.fields,field_description:rma_link_fix.field_rma_link_fix__current_picking_id
+msgid "Current Origin Delivery"
+msgstr ""
+
+#. module: rma_link_fix
+#: model:ir.model.fields,field_description:rma_link_fix.field_rma_link_fix__current_move_id
+msgid "Current Origin Move"
+msgstr ""
+
+#. module: rma_link_fix
+#: model:ir.model.fields,field_description:rma_link_fix.field_rma_link_fix__reception_move_id
+msgid "Current Receipt Move"
+msgstr ""
+
+#. module: rma_link_fix
+#: model:ir.model.fields,field_description:rma_link_fix.field_rma_link_fix__current_order_id
+msgid "Current Sale Order"
+msgstr ""
+
+#. module: rma_link_fix
+#: model:ir.model.fields,field_description:rma_link_fix.field_rma_link_fix__partner_id
+msgid "Customer"
+msgstr ""
+
+#. module: rma_link_fix
+#: model:ir.model.fields,field_description:rma_link_fix.field_rma_link_fix__move_product_id
+msgid "Delivered Product"
+msgstr ""
+
+#. module: rma_link_fix
+#: model:ir.model.fields,field_description:rma_link_fix.field_rma_link_fix__move_qty
+msgid "Delivered Quantity"
+msgstr ""
+
+#. module: rma_link_fix
+#: model:ir.model.fields,field_description:rma_link_fix.field_rma_link_fix__move_product_uom
+msgid "Delivered UoM"
+msgstr ""
+
+#. module: rma_link_fix
+#: model:ir.model.fields,field_description:rma_link_fix.field_rma_link_fix__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: rma_link_fix
+#: model:ir.model.fields,help:rma_link_fix.field_rma_link_fix__move_id
+msgid "Done move of the selected delivery that contains the returned product."
+msgstr ""
+
+#. module: rma_link_fix
+#: model:ir.model.fields,help:rma_link_fix.field_rma_link_fix__picking_id
+msgid "Done outgoing transfer that actually delivered the goods."
+msgstr ""
+
+#. module: rma_link_fix
+#. odoo-python
+#: code:addons/rma_link_fix/models/rma.py:0
+#: model_terms:ir.ui.view,arch_db:rma_link_fix.rma_view_form
+#, python-format
+msgid "Fix Links"
+msgstr ""
+
+#. module: rma_link_fix
+#: model:ir.model,name:rma_link_fix.model_rma_link_fix
+msgid "Fix RMA Links"
+msgstr ""
+
+#. module: rma_link_fix
+#: model:ir.model.fields,field_description:rma_link_fix.field_rma_link_fix__id
+msgid "ID"
+msgstr ""
+
+#. module: rma_link_fix
+#: model:ir.model.fields,field_description:rma_link_fix.field_rma_link_fix__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: rma_link_fix
+#: model:ir.model.fields,field_description:rma_link_fix.field_rma_link_fix__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: rma_link_fix
+#. odoo-python
+#: code:addons/rma_link_fix/wizard/rma_link_fix.py:0
+#, python-format
+msgid ""
+"Links fixed by %(user)s.<br/>Origin delivery: %(old_picking)s &rarr; "
+"%(new_picking)s<br/>Origin move: %(old_move)s &rarr; %(new_move)s<br/>Sale "
+"order: %(old_order)s &rarr; %(new_order)s<br/>Reason: %(reason)s"
+msgstr ""
+
+#. module: rma_link_fix
+#: model_terms:ir.ui.view,arch_db:rma_link_fix.rma_link_fix_view_form
+msgid "New Links"
+msgstr ""
+
+#. module: rma_link_fix
+#: model:ir.model.fields,field_description:rma_link_fix.field_rma_link_fix__picking_id
+msgid "New Origin Delivery"
+msgstr ""
+
+#. module: rma_link_fix
+#: model:ir.model.fields,field_description:rma_link_fix.field_rma_link_fix__move_id
+msgid "New Origin Move"
+msgstr ""
+
+#. module: rma_link_fix
+#: model:ir.model.fields,field_description:rma_link_fix.field_rma_link_fix__sale_order_id
+msgid "New Sale Order"
+msgstr ""
+
+#. module: rma_link_fix
+#. odoo-python
+#: code:addons/rma_link_fix/wizard/rma_link_fix.py:0
+#: code:addons/rma_link_fix/wizard/rma_link_fix.py:0
+#: code:addons/rma_link_fix/wizard/rma_link_fix.py:0
+#: code:addons/rma_link_fix/wizard/rma_link_fix.py:0
+#, python-format
+msgid "None"
+msgstr ""
+
+#. module: rma_link_fix
+#. odoo-python
+#: code:addons/rma_link_fix/wizard/rma_link_fix.py:0
+#, python-format
+msgid "Only administrators can change the links of an RMA."
+msgstr ""
+
+#. module: rma_link_fix
+#: model:ir.model.fields,field_description:rma_link_fix.field_rma_link_fix__product_id
+msgid "Product"
+msgstr ""
+
+#. module: rma_link_fix
+#: model:ir.model.fields,help:rma_link_fix.field_rma_link_fix__returnable_qty
+msgid ""
+"Quantity of the selected move that is not already used by other non "
+"cancelled RMAs."
+msgstr ""
+
+#. module: rma_link_fix
+#: model:ir.model,name:rma_link_fix.model_rma
+#: model:ir.model.fields,field_description:rma_link_fix.field_rma_link_fix__rma_id
+msgid "RMA"
+msgstr ""
+
+#. module: rma_link_fix
+#: model:ir.model.fields,field_description:rma_link_fix.field_rma_link_fix__product_uom_qty
+msgid "RMA Quantity"
+msgstr ""
+
+#. module: rma_link_fix
+#: model:ir.model.fields,field_description:rma_link_fix.field_rma_link_fix__product_uom
+msgid "RMA UoM"
+msgstr ""
+
+#. module: rma_link_fix
+#: model:ir.model.fields,field_description:rma_link_fix.field_rma_link_fix__reason
+msgid "Reason"
+msgstr ""
+
+#. module: rma_link_fix
+#: model:ir.model.fields,field_description:rma_link_fix.field_rma_link_fix__rma_state
+msgid "State"
+msgstr ""
+
+#. module: rma_link_fix
+#. odoo-python
+#: code:addons/rma_link_fix/wizard/rma_link_fix.py:0
+#, python-format
+msgid ""
+"The RMA already has delivery moves (%s): check them against the new "
+"delivery."
+msgstr ""
+
+#. module: rma_link_fix
+#. odoo-python
+#: code:addons/rma_link_fix/wizard/rma_link_fix.py:0
+#, python-format
+msgid "The RMA is already linked to the refund %s."
+msgstr ""
+
+#. module: rma_link_fix
+#. odoo-python
+#: code:addons/rma_link_fix/wizard/rma_link_fix.py:0
+#, python-format
+msgid ""
+"The RMA quantity (%(rma_qty)s %(rma_uom)s) exceeds the quantity still "
+"returnable on the selected delivery (%(returnable_qty)s %(move_uom)s)."
+msgstr ""
+
+#. module: rma_link_fix
+#. odoo-python
+#: code:addons/rma_link_fix/wizard/rma_link_fix.py:0
+#, python-format
+msgid ""
+"The goods were already received with %s: check that the stock operations "
+"still match the new delivery."
+msgstr ""
+
+#. module: rma_link_fix
+#. odoo-python
+#: code:addons/rma_link_fix/wizard/rma_link_fix.py:0
+#, python-format
+msgid "The origin delivery must be a done outgoing transfer."
+msgstr ""
+
+#. module: rma_link_fix
+#. odoo-python
+#: code:addons/rma_link_fix/wizard/rma_link_fix.py:0
+#, python-format
+msgid "The pending receipt %s has been deleted."
+msgstr ""
+
+#. module: rma_link_fix
+#. odoo-python
+#: code:addons/rma_link_fix/wizard/rma_link_fix.py:0
+#, python-format
+msgid ""
+"The product of the selected move (%(move_product)s) is different from the "
+"product of the RMA (%(rma_product)s)."
+msgstr ""
+
+#. module: rma_link_fix
+#. odoo-python
+#: code:addons/rma_link_fix/wizard/rma_link_fix.py:0
+#, python-format
+msgid "The selected move does not belong to the selected delivery."
+msgstr ""
+
+#. module: rma_link_fix
+#. odoo-python
+#: code:addons/rma_link_fix/wizard/rma_link_fix.py:0
+#, python-format
+msgid "The selected move must be done."
+msgstr ""
+
+#. module: rma_link_fix
+#: model_terms:ir.ui.view,arch_db:rma_link_fix.rma_link_fix_view_form
+msgid ""
+"This wizard changes the origin delivery and the sale order of the RMA. The "
+"product of the RMA must exist on the selected delivery with enough "
+"returnable quantity."
+msgstr ""
+
+#. module: rma_link_fix
+#: model_terms:ir.ui.view,arch_db:rma_link_fix.rma_link_fix_view_form
+msgid "Why are the links changed?"
+msgstr ""

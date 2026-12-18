@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2025
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="rma_link_fix_view_form" model="ir.ui.view">
+        <field name="name">rma.link.fix.view.form</field>
+        <field name="model">rma.link.fix</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="rma_id" invisible="1" />
+                <field name="rma_state" invisible="1" />
+                <field name="product_uom" invisible="1" />
+                <field name="move_product_uom" invisible="1" />
+                <div class="alert alert-warning" role="alert">
+                    This wizard changes the origin delivery and the sale order of the RMA. The product of the RMA must exist on the selected delivery with enough returnable quantity.
+                </div>
+                <group>
+                    <group string="Current Links">
+                        <field name="partner_id" />
+                        <field name="product_id" />
+                        <field name="product_uom_qty" />
+                        <field name="current_order_id" />
+                        <field name="current_picking_id" />
+                        <field name="current_move_id" />
+                        <field name="reception_move_id" />
+                    </group>
+                    <group string="New Links">
+                        <field
+                            name="picking_id"
+                            options="{'no_create': True}"
+                            force_save="1"
+                        />
+                        <field
+                            name="move_id"
+                            options="{'no_create': True}"
+                            force_save="1"
+                        />
+                        <field name="sale_order_id" />
+                        <field name="move_product_id" />
+                        <field name="move_qty" />
+                        <field name="returnable_qty" />
+                    </group>
+                </group>
+                <group>
+                    <field name="reason" placeholder="Why are the links changed?" />
+                </group>
+                <footer>
+                    <button
+                        name="action_confirm"
+                        type="object"
+                        string="Apply"
+                        class="btn-primary"
+                    />
+                    <button string="Cancel" class="btn-secondary" special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
