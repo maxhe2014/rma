@@ -61,6 +61,32 @@ class RMA(models.Model):
             r.can_be_refunded = r.can_be_refunded and repair_ok
         return res
 
+    def _prepare_delivery_procurement_vals(self, scheduled_date=None):
+        vals = super()._prepare_delivery_procurement_vals(scheduled_date)
+        moves = self._get_repair_delivery_orig_moves()
+        if moves:
+            vals["move_orig_ids"] = [(6, 0, moves.ids)]
+        return vals
+
+    def _get_repair_delivery_orig_moves(self):
+        """Return the moves that bring the repaired product to the delivery
+        source location.
+
+        The reception move ends in the repair location, so chaining the delivery
+        to it leaves nothing to reserve as soon as the repair moves the product
+        elsewhere, and the user has to pick the stock manually. The transfer
+        done when the repair is finished does land in the location the RMA out
+        route takes the goods from, so it is the right predecessor.
+        """
+        self.ensure_one()
+        repair = self.repair_id
+        if not repair or "picking_ids" not in repair._fields:
+            return self.env["stock.move"].browse()
+        source_locations = self.warehouse_id.rma_out_route_id.rule_ids.location_src_id
+        return repair.picking_ids.move_ids.filtered(
+            lambda m: m.state == "done" and m.location_dest_id in source_locations
+        )
+
     def _get_repair_order_default_vals(self):
         """Return the context used to prefill a repair order from this RMA.
 
