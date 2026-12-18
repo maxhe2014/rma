@@ -363,6 +363,28 @@ class TestRmaCase(TestRma):
         self.assertEqual(rma_1.state, "draft")
         self.assertEqual(rma_2.state, "received")
 
+    def test_lock_unlock_restores_state(self):
+        """Unlocking an RMA must restore the state it had before being locked.
+
+        It used to fall back to "received", so an RMA waiting for its return
+        delivery never became "returned" once delivered.
+        """
+        rma = self._create_confirm_receive(self.partner, self.product, 1, self.rma_loc)
+        delivery_form = Form(
+            self.env["rma.delivery.wizard"].with_context(
+                active_ids=rma.ids,
+                rma_delivery_type="return",
+            )
+        )
+        delivery_form.product_uom_qty = 1
+        delivery_form.save().action_deliver()
+        self.assertEqual(rma.state, "waiting_return")
+        rma.action_lock()
+        self.assertEqual(rma.state, "locked")
+        self.assertEqual(rma.state_before_lock, "waiting_return")
+        rma.action_unlock()
+        self.assertEqual(rma.state, "waiting_return")
+
     @users("__system__", "user_rma")
     def test_action_refund(self):
         rma = self._create_confirm_receive(self.partner, self.product, 10, self.rma_loc)
@@ -1063,3 +1085,25 @@ class TestRmaCase(TestRma):
         self.assertEqual(delivery_picking.state, "done")
         self.assertEqual(rma.delivered_qty_done, 1)
         self.assertEqual(rma.state, "returned")
+
+    def test_operation_action_context_does_not_leak(self):
+        """The context of the RMA operation actions must not leak to other models.
+
+        They used to carry ``default_operation_id``. As ``stock.move`` (mrp) has
+        an ``operation_id`` field pointing to ``mrp.routing.workcenter``, the
+        moves created when returning/replacing an RMA got the RMA operation id
+        and the insert failed on ``stock_move_operation_id_fkey``.
+        """
+        operation = self.env["rma.operation"].search([], limit=1)
+        context = operation.get_action_rma_tree_draft()["context"]
+        self.assertNotIn("default_operation_id", context)
+        # The RMA itself still gets the operation prefilled from the new key.
+        defaults = self.env["rma"].with_context(**context).default_get(["operation_id"])
+        self.assertEqual(defaults["operation_id"], operation.id)
+        # No other model gets it.
+        move_defaults = (
+            self.env["stock.move"]
+            .with_context(**context)
+            .default_get(["operation_id"])
+        )
+        self.assertNotIn("operation_id", move_defaults)
