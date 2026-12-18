@@ -118,3 +118,17 @@ class TestRMALot(TransactionCase):
         self.assertEqual(rma.lot_id, self.lot_1)
         rma.write({"move_id": self.picking.move_ids.id})
         self.assertEqual(rma.lot_id, self.lot_1)
+
+    def test_delivery_procurement_restricts_the_lot(self):
+        """The lot of the RMA must be carried to the outgoing move."""
+        rma = self.env["rma"].create(
+            {
+                "partner_id": self.env["res.partner"].create({"name": "C"}).id,
+                "product_id": self.product.id,
+                "lot_id": self.lot_1.id,
+                "product_uom_qty": 1,
+                "product_uom": self.product.uom_id.id,
+            }
+        )
+        vals = rma._prepare_delivery_procurement_vals()
+        self.assertEqual(vals["restrict_lot_id"], self.lot_1.id)

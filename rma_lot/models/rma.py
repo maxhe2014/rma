@@ -27,6 +27,16 @@ class Rma(models.Model):
         vals["restrict_lot_id"] = self.lot_id.id
         return vals
 
+    def _prepare_delivery_procurement_vals(self, scheduled_date=None):
+        vals = super()._prepare_delivery_procurement_vals(
+            scheduled_date=scheduled_date
+        )
+        # The lot of the RMA is the one that has to be delivered back, so the
+        # outgoing move has to be restricted to it (and reserved on it).
+        if self.lot_id:
+            vals["restrict_lot_id"] = self.lot_id.id
+        return vals
+
     @api.depends("move_id", "lot_id")
     def _compute_product_id(self):
         res = super()._compute_product_id()
