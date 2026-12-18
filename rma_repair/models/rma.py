@@ -17,6 +17,7 @@ class RMA(models.Model):
             ("repaired", "Repaired"),
             ("repair_cancelled", "Repair cancelled"),
         ],
+        string="Repair Status",
         compute="_compute_repair_status",
         store=True,
         copy=False,
