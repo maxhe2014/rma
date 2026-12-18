@@ -116,7 +116,7 @@ msgstr "维修中"
 #. module: rma_repair
 #: model:ir.model.fields.selection,name:rma_repair.selection__rma__repair_status__no_repair
 msgid "No repair"
-msgstr "未维修"
+msgstr "无维修"
 
 #. module: rma_repair
 #: model:ir.model.fields.selection,name:rma_repair.selection__rma__repair_status__repair_cancelled
