@@ -49,6 +49,15 @@ class RMARepairOrderTest(BaseCommon):
     def _receive_rma(cls, rma):
         rma.reception_move_id.picking_id.button_validate()
 
+    def test_repair_status(self):
+        """The repair status follows the linked repair order."""
+        self.assertEqual(self.rma.repair_status, "to_repair")
+        self.assertEqual(self.rma_without_repair.repair_status, "no_repair")
+        self.repair_order.action_repair_start()
+        self.assertEqual(self.rma.repair_status, "in_repair")
+        self.repair_order.action_repair_end()
+        self.assertEqual(self.rma.repair_status, "repaired")
+
     def test_action_create_repair_order(self):
         action_result = self.rma.action_create_repair_order()
         ctx = action_result.get("context", {})

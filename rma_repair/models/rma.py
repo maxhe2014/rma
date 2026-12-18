@@ -9,6 +9,37 @@ class RMA(models.Model):
 
     repair_id = fields.Many2one("repair.order")
     can_be_repaired = fields.Boolean(compute="_compute_can_be_repaired")
+    repair_status = fields.Selection(
+        [
+            ("no_repair", "No repair"),
+            ("to_repair", "To repair"),
+            ("in_repair", "In repair"),
+            ("repaired", "Repaired"),
+            ("repair_cancelled", "Repair cancelled"),
+        ],
+        compute="_compute_repair_status",
+        store=True,
+        copy=False,
+        help="Status of the repair order linked to the RMA.",
+    )
+
+    @api.depends("repair_id", "repair_id.state", "can_be_repaired")
+    def _compute_repair_status(self):
+        """Show the progress of the repair without touching the RMA state."""
+        for r in self:
+            repair_state = r.repair_id.state
+            if repair_state == "done":
+                r.repair_status = "repaired"
+            elif repair_state == "under_repair":
+                r.repair_status = "in_repair"
+            elif repair_state in ("draft", "confirmed"):
+                r.repair_status = "to_repair"
+            elif repair_state == "cancel":
+                r.repair_status = "repair_cancelled"
+            elif r.can_be_repaired:
+                r.repair_status = "to_repair"
+            else:
+                r.repair_status = "no_repair"
 
     @api.depends("repair_id", "state", "operation_id.action_create_repair")
     def _compute_can_be_repaired(self):
