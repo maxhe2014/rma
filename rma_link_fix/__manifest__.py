@@ -3,7 +3,7 @@
 {
     "name": "RMA Link Fix",
     "summary": "Let administrators correct the sale order and delivery of an RMA",
-    "version": "17.0.1.2.0",
+    "version": "17.0.1.2.1",
     "category": "RMA",
     "license": "AGPL-3",
     "depends": ["rma_sale", "rma_sale_auto_detect"],

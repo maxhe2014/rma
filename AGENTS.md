@@ -304,6 +304,11 @@ git remote -v
     两者语义不同（RMA 结局 vs 改关联的动因），共用会让两个下拉互相污染、报表口径混在一起；
     独立模型自带 `sequence/active`，菜单挂在 RMA 配置下，默认预置「仓库出货漏扫 / 关联单据录入错误 /
     系统数据异常」三条。
+15. **改 Many2one 的目标模型必须写 pre-migrate 清理旧数据**：把 `rma.link.fix.reason_id` 从
+    `rma.finalization` 改成 `rma.link.fix.reason` 后，旧草稿行里的 id 在新表里不存在，Odoo 执行
+    `ALTER TABLE ... ADD FOREIGN KEY` 时报 `violates foreign key constraint
+    rma_link_fix_reason_id_fkey`（界面显示「另一个模型要求删除记录」）。这类 transient 表在
+    `migrations/<version>/pre-migrate.py` 里先 `DELETE` 即可；不要指望升级自动清空草稿。
 
 ---
 
