@@ -290,6 +290,11 @@ git remote -v
 11. **`rma_batch._compute_location_id` 会用批次库位覆盖 `picking_id` 推导的仓库**：A 仓发货、
     B 仓退货时，把批次库位设为 B 仓 RMA 库位即可；不要用 A 仓出库单的 `Return` 按钮建 RMA，
     否则收货会落在 A 仓。
+12. **`action_finish` 不能校验 `can_be_returned`**：该标志只有操作类型配置了「退回客户」
+    （`action_create_delivery`）才可能为 True，而「收货 + 退款、无退回客户」的操作（如
+    单据做废的 RMA）也必须能结束。上游 17.0 曾在弹结束向导弹窗前无条件调用
+    `_ensure_can_be_returned()`，导致这类 RMA 永远报「此 RMA 无法执行退货」；本 fork 已删除
+    该调用（只保留「收货未完成不能结束」守卫），回归测试见 `tests/test_rma_finish.py`。
 
 ---
 
