@@ -17,7 +17,8 @@ class TestRmaLinkFix(TransactionCase):
         cls.product2 = cls.env["product.product"].create(
             {"name": "Test Product 2", "type": "product"}
         )
-        cls.operation = cls.env["rma.operation"].create({"name": "Repair"})
+        cls.operation = cls.env["rma.operation"].create({"name": "Link fix operation"})
+        cls.reason = cls.env["rma.link.fix.reason"].create({"name": "Wrong delivery"})
         cls.loc_stock = cls.env.ref("stock.stock_location_stock")
         cls.env["stock.quant"]._update_available_quantity(
             cls.product, cls.loc_stock, 100
@@ -62,7 +63,7 @@ class TestRmaLinkFix(TransactionCase):
                 "rma_id": rma.id,
                 "picking_id": picking.id,
                 "move_id": move.id,
-                "reason": "Wrong delivery",
+                "reason_id": self.reason.id,
             }
         )
 
@@ -80,6 +81,14 @@ class TestRmaLinkFix(TransactionCase):
         self.assertEqual(rma.sale_line_id, move2.sale_line_id)
         self.assertEqual(rma.product_uom_qty, 1)
         self.assertEqual(rma.state, "confirmed")
+        message = rma.message_ids.filtered(
+            lambda m: "Links fixed" in (m.body or "")
+        )[:1]
+        self.assertTrue(message)
+        self.assertIn(self.reason.name, message.body)
+        # The notification is HTML: line breaks and arrows must not be escaped.
+        self.assertNotIn("&lt;br", message.body)
+        self.assertNotIn("&amp;rarr;", message.body)
 
     def test_fix_links_keeps_pending_receipt(self):
         order1, picking1, move1 = self._create_delivery(self.product, 5)

@@ -17,9 +17,20 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: rma_link_fix
+#: model:ir.model.fields,field_description:rma_link_fix.field_rma_link_fix_reason__active
+msgid "Active"
+msgstr "有效"
+
+#. module: rma_link_fix
 #: model_terms:ir.ui.view,arch_db:rma_link_fix.rma_link_fix_view_form
 msgid "Apply"
 msgstr "应用"
+
+#. module: rma_link_fix
+#: model_terms:ir.ui.view,arch_db:rma_link_fix.rma_link_fix_reason_view_form
+#: model_terms:ir.ui.view,arch_db:rma_link_fix.rma_link_fix_reason_view_search
+msgid "Archived"
+msgstr "已归档"
 
 #. module: rma_link_fix
 #: model:ir.model.fields,field_description:rma_link_fix.field_rma_link_fix__returnable_qty
@@ -32,12 +43,19 @@ msgid "Cancel"
 msgstr "取消"
 
 #. module: rma_link_fix
+#: model_terms:ir.actions.act_window,help:rma_link_fix.action_rma_link_fix_reason
+msgid "Create a new RMA link fix reason"
+msgstr "新建一条关联修正原因"
+
+#. module: rma_link_fix
 #: model:ir.model.fields,field_description:rma_link_fix.field_rma_link_fix__create_uid
+#: model:ir.model.fields,field_description:rma_link_fix.field_rma_link_fix_reason__create_uid
 msgid "Created by"
 msgstr "创建人"
 
 #. module: rma_link_fix
 #: model:ir.model.fields,field_description:rma_link_fix.field_rma_link_fix__create_date
+#: model:ir.model.fields,field_description:rma_link_fix.field_rma_link_fix_reason__create_date
 msgid "Created on"
 msgstr "创建时间"
 
@@ -88,6 +106,7 @@ msgstr "已发单位"
 
 #. module: rma_link_fix
 #: model:ir.model.fields,field_description:rma_link_fix.field_rma_link_fix__display_name
+#: model:ir.model.fields,field_description:rma_link_fix.field_rma_link_fix_reason__display_name
 msgid "Display Name"
 msgstr "显示名称"
 
@@ -116,16 +135,19 @@ msgstr "修正 RMA 关联"
 
 #. module: rma_link_fix
 #: model:ir.model.fields,field_description:rma_link_fix.field_rma_link_fix__id
+#: model:ir.model.fields,field_description:rma_link_fix.field_rma_link_fix_reason__id
 msgid "ID"
 msgstr "ID"
 
 #. module: rma_link_fix
 #: model:ir.model.fields,field_description:rma_link_fix.field_rma_link_fix__write_uid
+#: model:ir.model.fields,field_description:rma_link_fix.field_rma_link_fix_reason__write_uid
 msgid "Last Updated by"
 msgstr "最后更新人"
 
 #. module: rma_link_fix
 #: model:ir.model.fields,field_description:rma_link_fix.field_rma_link_fix__write_date
+#: model:ir.model.fields,field_description:rma_link_fix.field_rma_link_fix_reason__write_date
 msgid "Last Updated on"
 msgstr "最后更新时间"
 
@@ -141,6 +163,16 @@ msgstr ""
 "由 %(user)s 修正关联。<br/>原发货单：%(old_picking)s &rarr; "
 "%(new_picking)s<br/>原出库明细：%(old_move)s &rarr; "
 "%(new_move)s<br/>销售订单：%(old_order)s &rarr; %(new_order)s<br/>原因：%(reason)s"
+
+#. module: rma_link_fix
+#: model_terms:ir.actions.act_window,help:rma_link_fix.action_rma_link_fix_reason
+msgid "Manage the reasons offered when the links of an RMA are corrected."
+msgstr "管理修正 RMA 关联时可选择的原因。"
+
+#. module: rma_link_fix
+#: model:ir.model.fields,field_description:rma_link_fix.field_rma_link_fix_reason__name
+msgid "Name"
+msgstr "名称"
 
 #. module: rma_link_fix
 #: model_terms:ir.ui.view,arch_db:rma_link_fix.rma_link_fix_view_form
@@ -198,6 +230,19 @@ msgid "RMA"
 msgstr "RMA"
 
 #. module: rma_link_fix
+#: model:ir.model,name:rma_link_fix.model_rma_link_fix_reason
+#: model_terms:ir.ui.view,arch_db:rma_link_fix.rma_link_fix_reason_view_form
+msgid "RMA Link Fix Reason"
+msgstr "关联修正原因"
+
+#. module: rma_link_fix
+#: model:ir.actions.act_window,name:rma_link_fix.action_rma_link_fix_reason
+#: model:ir.ui.menu,name:rma_link_fix.rma_configuration_rma_link_fix_reason_menu
+#: model_terms:ir.ui.view,arch_db:rma_link_fix.rma_link_fix_reason_view_search
+msgid "RMA Link Fix Reasons"
+msgstr "关联修正原因"
+
+#. module: rma_link_fix
 #: model:ir.model.fields,field_description:rma_link_fix.field_rma_link_fix__product_uom_qty
 msgid "RMA Quantity"
 msgstr "RMA 数量"
@@ -208,14 +253,24 @@ msgid "RMA UoM"
 msgstr "RMA 单位"
 
 #. module: rma_link_fix
-#: model:ir.model.fields,field_description:rma_link_fix.field_rma_link_fix__reason
+#: model:ir.model.fields,field_description:rma_link_fix.field_rma_link_fix__reason_id
 msgid "Reason"
 msgstr "原因"
+
+#. module: rma_link_fix
+#: model:ir.model.fields,field_description:rma_link_fix.field_rma_link_fix_reason__sequence
+msgid "Sequence"
+msgstr "序号"
 
 #. module: rma_link_fix
 #: model:ir.model.fields,field_description:rma_link_fix.field_rma_link_fix__rma_state
 msgid "State"
 msgstr "状态"
+
+#. module: rma_link_fix
+#: model:rma.link.fix.reason,name:rma_link_fix.rma_link_fix_reason_system_error
+msgid "System data error"
+msgstr "系统数据异常"
 
 #. module: rma_link_fix
 #. odoo-python
@@ -299,6 +354,16 @@ msgid ""
 msgstr "本向导用于修改 RMA 的原发货单和销售订单。所选发货单中必须包含该产品，并且有足够的可退数量。"
 
 #. module: rma_link_fix
+#: model:rma.link.fix.reason,name:rma_link_fix.rma_link_fix_reason_missed_scan
+msgid "Warehouse missed the scan"
+msgstr "仓库出货漏扫"
+
+#. module: rma_link_fix
 #: model_terms:ir.ui.view,arch_db:rma_link_fix.rma_link_fix_view_form
 msgid "Why are the links changed?"
 msgstr "请说明修改关联的原因"
+
+#. module: rma_link_fix
+#: model:rma.link.fix.reason,name:rma_link_fix.rma_link_fix_reason_wrong_links
+msgid "Wrong links entered"
+msgstr "关联单据录入错误"

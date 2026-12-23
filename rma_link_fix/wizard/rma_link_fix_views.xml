@@ -42,7 +42,10 @@
                     </group>
                 </group>
                 <group>
-                    <field name="reason" placeholder="Why are the links changed?" />
+                    <field
+                        name="reason_id"
+                        placeholder="Why are the links changed?"
+                    />
                 </group>
                 <footer>
                     <button

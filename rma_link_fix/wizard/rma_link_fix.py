@@ -99,7 +99,12 @@ class RmaLinkFix(models.TransientModel):
         help="Quantity of the selected move that is not already used by other "
         "non cancelled RMAs.",
     )
-    reason = fields.Text(required=True)
+    reason_id = fields.Many2one(
+        comodel_name="rma.link.fix.reason",
+        string="Reason",
+        required=True,
+        ondelete="restrict",
+    )
 
     @api.depends("move_id", "move_id.rma_ids", "rma_id", "rma_id.product_uom_qty")
     def _compute_returnable_qty(self):
@@ -230,12 +235,14 @@ class RmaLinkFix(models.TransientModel):
             vals["location_id"] = old_location.id
         rma.write(vals)
 
-        body = _(
-            "Links fixed by %(user)s.<br/>"
-            "Origin delivery: %(old_picking)s &rarr; %(new_picking)s<br/>"
-            "Origin move: %(old_move)s &rarr; %(new_move)s<br/>"
-            "Sale order: %(old_order)s &rarr; %(new_order)s<br/>"
-            "Reason: %(reason)s"
+        body = Markup(
+            _(
+                "Links fixed by %(user)s.<br/>"
+                "Origin delivery: %(old_picking)s &rarr; %(new_picking)s<br/>"
+                "Origin move: %(old_move)s &rarr; %(new_move)s<br/>"
+                "Sale order: %(old_order)s &rarr; %(new_order)s<br/>"
+                "Reason: %(reason)s"
+            )
         ) % {
             "user": self.env.user.name,
             "old_picking": old_picking.name or _("None"),
@@ -244,11 +251,11 @@ class RmaLinkFix(models.TransientModel):
             "new_move": self.move_id.reference,
             "old_order": old_order.name or _("None"),
             "new_order": self.move_id.sale_line_id.order_id.name or _("None"),
-            "reason": self.reason,
+            "reason": self.reason_id.name,
         }
         if notes:
             body += Markup("<br/>") + Markup("<br/>").join(
                 Markup("<strong>%s</strong>") % note for note in notes
             )
-        rma.message_post(body=Markup(body))
+        rma.message_post(body=body)
         return {"type": "ir.actions.client", "tag": "reload"}

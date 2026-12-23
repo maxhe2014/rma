@@ -1,2 +1,4 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_rma_link_fix_system,rma.link.fix.system,model_rma_link_fix,base.group_system,1,1,1,1
+access_rma_link_fix_reason_user,rma.link.fix.reason.user,model_rma_link_fix_reason,base.group_user,1,0,0,0
+access_rma_link_fix_reason_system,rma.link.fix.reason.system,model_rma_link_fix_reason,base.group_system,1,1,1,1

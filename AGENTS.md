@@ -295,6 +295,15 @@ git remote -v
     单据做废的 RMA）也必须能结束。上游 17.0 曾在弹结束向导弹窗前无条件调用
     `_ensure_can_be_returned()`，导致这类 RMA 永远报「此 RMA 无法执行退货」；本 fork 已删除
     该调用（只保留「收货未完成不能结束」守卫），回归测试见 `tests/test_rma_finish.py`。
+13. **`message_post` 的 HTML 消息必须从 `Markup` 开始拼**：`body = _("...<br/>...") % vals`
+    得到的是普通 `str`，之后 `body += Markup(...)` 会走 `Markup.__radd__` 把前半段整体转义，
+    聊天记录里就会出现字面量 `&lt;br/&gt;`、`&amp;rarr;`。正确写法是
+    `body = Markup(_("...")) % vals`（`%` 仍会转义插值，防 XSS），之后追加 `Markup` 段不会被转义。
+    `rma_link_fix` 的关联修正消息即此问题，回归断言见 `tests/test_rma_link_fix.py`。
+14. **关联修正原因用独立模型 `rma.link.fix.reason`**：不要复用 `rma.finalization`（结束原因）。
+    两者语义不同（RMA 结局 vs 改关联的动因），共用会让两个下拉互相污染、报表口径混在一起；
+    独立模型自带 `sequence/active`，菜单挂在 RMA 配置下，默认预置「仓库出货漏扫 / 关联单据录入错误 /
+    系统数据异常」三条。
 
 ---
 
