@@ -964,7 +964,10 @@ class Rma(models.Model):
             raise ValidationError(
                 _("The reception must be done before finishing this rma")
             )
-        self._ensure_can_be_returned()
+        # Finishing does not require a return to the customer: operations with
+        # a receipt and/or a refund but without delivery (e.g. an RMA voided
+        # because the document was wrong) must still be finishable, even
+        # though ``can_be_returned`` can never be True for them.
         # Force active_id to avoid issues when coming from smart buttons
         # in other models
         action = self.env["ir.actions.act_window"]._for_xml_id(
